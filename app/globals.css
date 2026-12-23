@@ -1,0 +1,321 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Urban Physio — design tokens
+   Colours come from the client's logo (Picture1.png):
+     ink   #0E1424  "PHYSIO" wordmark black
+     navy  #293170  "URBAN" wordmark
+     blue  #105B84  logo diamond
+     spine #63BA8A  logo spine (graphics / on navy only: 2.1:1 on porcelain)
+   Contrast (WCAG): ink/porcelain 16.6 · ink-soft/porcelain 7.6 · navy/porcelain 10.8 ·
+   blue/porcelain 6.7 · spine-deep/porcelain 4.5 · spine/navy 5.1 · teal/navy 5.2 · fog/navy 7.7 · porcelain/navy-deep 13.3
+   ─────────────────────────────────────────────────────────────────────────── */
+@theme {
+  --color-porcelain: #f2f4f3;
+  --color-paper: #fafbfa;
+  --color-mist: #dce2e0;
+  --color-ink: #0e1424;
+  --color-ink-soft: #474e5e;
+  --color-navy: #293170;
+  --color-navy-deep: #1d2358;
+  --color-blue: #105b84;
+  --color-blue-deep: #0b4566;
+  --color-spine: #63ba8a;
+  --color-spine-deep: #2e7d57;
+  --color-teal: #8eb2b5;
+  --color-fog: #c9cfe6;
+  --color-star: #b7791f;
+
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  /* No separate mono face: the instrument's small SVG labels use the same legible sans. */
+  --font-mono: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+
+  --breakpoint-xs: 25rem;
+
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+:root {
+  /* One side gutter for every section. */
+  --gutter: clamp(1.25rem, 0.55rem + 3.4vw, 3.5rem);
+  --col-gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  --header-h: 4rem;
+  --mobile-bar-h: 4rem;
+  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+  color-scheme: light;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 4.5rem;
+    --mobile-bar-h: 0rem;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--color-porcelain);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  padding-bottom: calc(var(--mobile-bar-h) + env(safe-area-inset-bottom));
+}
+
+::selection {
+  background: var(--color-navy);
+  color: var(--color-porcelain);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-spine);
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+@utility shell {
+  width: 100%;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+  @media (min-width: 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (min-width: 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* ── Type scale (fluid, 360 → 1920) ─────────────────────────────────────── */
+@utility t-display {
+  font-size: clamp(3rem, 1.6rem + 6.2vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+@utility t-h1 {
+  font-size: clamp(2.375rem, 1.6rem + 3.4vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@utility t-h2 {
+  font-size: clamp(1.875rem, 1.4rem + 2.1vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+@utility t-h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.75vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+@utility t-lead {
+  font-size: clamp(1.1875rem, 1.08rem + 0.45vw, 1.4375rem);
+  line-height: 1.5;
+}
+
+/* Small label: same legible sans, sentence case, never all-caps or tiny. */
+@utility t-label {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+@utility prose-body {
+  max-width: 38rem;
+  & > * + * {
+    margin-top: 1em;
+  }
+}
+
+/* Thin measurement rule with end ticks. */
+@utility rule-ticks {
+  position: relative;
+  border-top: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    width: 1px;
+    height: 9px;
+    background: color-mix(in oklab, currentColor 45%, transparent);
+  }
+  &::before {
+    left: 0;
+  }
+  &::after {
+    right: 0;
+  }
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.375rem;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  border-radius: 2px;
+  transition:
+    background-color 160ms var(--ease-settle),
+    color 160ms var(--ease-settle),
+    border-color 160ms var(--ease-settle);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@utility btn-primary {
+  background: var(--color-navy);
+  color: var(--color-porcelain);
+  &:hover {
+    background: var(--color-navy-deep);
+  }
+}
+
+@utility btn-ghost {
+  border: 1px solid color-mix(in oklab, currentColor 35%, transparent);
+  &:hover {
+    border-color: currentColor;
+  }
+}
+
+@utility btn-light {
+  background: var(--color-porcelain);
+  color: var(--color-navy);
+  &:hover {
+    background: #fff;
+  }
+}
+
+@utility link-u {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ── Spine instrument ───────────────────────────────────────────────────────
+   --p (0 → 1) is scrubbed by GSAP on the <svg>. Every moving part is a transform of --p.
+   Without JS, or with reduced motion, --p stays 1: the aligned final state. */
+.spine-instrument {
+  --p: 1;
+}
+.js .spine-instrument[data-animate="true"] {
+  --p: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .spine-instrument[data-animate="true"] {
+    --p: 1 !important;
+  }
+}
+
+.spine-instrument .vertebra {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: translateX(calc(var(--dx) * (1 - var(--p)) * 1px)) rotate(calc(var(--rot) * (1 - var(--p)) * 1deg));
+}
+
+.spine-instrument .needle {
+  transform-box: view-box;
+  transform: rotate(calc(var(--needle-from) * (1 - var(--p)) * 1deg));
+}
+
+.spine-instrument .vertebra-body {
+  fill: var(--color-teal);
+  transition: fill 420ms var(--ease-settle);
+}
+
+/* Locked: each vertebra takes its own colour from the logo's spine (green → teal). */
+.spine-instrument[data-locked="true"] .vertebra-body {
+  fill: var(--c, var(--color-spine));
+}
+
+.spine-instrument .plumb,
+.spine-instrument .lock-mark {
+  transition:
+    stroke 420ms var(--ease-settle),
+    opacity 420ms var(--ease-settle);
+}
+
+.spine-instrument .lock-mark {
+  opacity: 0;
+}
+
+.spine-instrument[data-locked="true"] .lock-mark {
+  opacity: 1;
+}
+
+.spine-instrument[data-locked="true"] .plumb {
+  stroke: var(--color-spine);
+}
+
+/* ── Photo placeholder crop marks ─────────────────────────────────────────── */
+.crop-marks {
+  background-image:
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor),
+    linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size:
+    16px 1px, 1px 16px, 16px 1px, 1px 16px,
+    16px 1px, 1px 16px, 16px 1px, 1px 16px;
+  background-position:
+    12px 12px, 12px 12px, calc(100% - 12px) 12px, calc(100% - 12px) 12px,
+    12px calc(100% - 12px), 12px calc(100% - 12px), calc(100% - 12px) calc(100% - 12px),
+    calc(100% - 12px) calc(100% - 12px);
+}
+
+/* Visually hidden but available to screen readers. */
+@utility sr-only-focusable {
+  &:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
