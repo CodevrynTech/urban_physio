@@ -19,7 +19,7 @@ export function clinicJsonLd() {
     telephone: site.phone.e164,
     email: site.email,
     image: `${site.url}/og.png`,
-    logo: `${site.url}/icon.svg`,
+    logo: `${site.url}/logo.png`,
     address: {
       "@type": "PostalAddress",
       streetAddress: "94-D, Nishter Colony, Lahore–Kasur Road",
