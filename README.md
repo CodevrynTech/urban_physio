@@ -41,7 +41,7 @@ If any is missing, the form says "Online booking is not available right now. Ple
 
 Any Node host that runs `next start` works. On Vercel:
 
-1. Import the repository; the framework preset is detected. Set the install command to `pnpm install`.
+1. Import the repository; the framework preset is detected. Set the install command to `pnpm install`. On the Hobby plan Vercel deploys only commits authored by the repo owner's GitHub account, so commit with that account's name and email (or its `@users.noreply.github.com` address).
 2. Add the three environment variables (Production and Preview).
 3. In Resend, add the domain `urbanphysio.pk` and create the SPF/DKIM DNS records it lists, at whoever manages the domain's DNS.
 4. Point the domain's DNS at the host. Keep the Google Search Console property: its verification tag is kept in `app/layout.tsx`.
