@@ -23,7 +23,7 @@ WCAG contrast, all AA for body text: ink/porcelain 16.6 · ink-soft/porcelain 7.
 
 Not for text on light backgrounds: `spine` (2.1:1) and `teal` (2.1:1).
 
-The only gradient anywhere is inside the logo mark itself, redrawn from the client's logo.
+The only gradient anywhere is inside the logo mark itself (the client's own logo, cut out from public/logo.jfif).
 
 ## Type
 
