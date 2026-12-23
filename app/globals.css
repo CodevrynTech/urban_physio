@@ -272,19 +272,8 @@ body {
   fill: var(--c, var(--color-spine));
 }
 
-.spine-instrument .plumb,
-.spine-instrument .lock-mark {
-  transition:
-    stroke 420ms var(--ease-settle),
-    opacity 420ms var(--ease-settle);
-}
-
-.spine-instrument .lock-mark {
-  opacity: 0;
-}
-
-.spine-instrument[data-locked="true"] .lock-mark {
-  opacity: 1;
+.spine-instrument .plumb {
+  transition: stroke 420ms var(--ease-settle);
 }
 
 .spine-instrument[data-locked="true"] .plumb {

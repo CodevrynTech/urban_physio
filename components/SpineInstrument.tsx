@@ -71,7 +71,7 @@ function Vertebra({ v, cx }: { v: V; cx: number }) {
 }
 
 /** Goniometer dial: ticks every 10°, the needle settles at the plumb (0). */
-function Dial({ cx, cy, r, needleFrom, label }: { cx: number; cy: number; r: number; needleFrom: number; label: boolean }) {
+function Dial({ cx, cy, r, needleFrom }: { cx: number; cy: number; r: number; needleFrom: number }) {
   const ticks = [];
   for (let a = -90; a <= 90; a += 10) {
     const rad = ((a - 90) * Math.PI) / 180;
@@ -86,28 +86,11 @@ function Dial({ cx, cy, r, needleFrom, label }: { cx: number; cy: number; r: num
       <path d={`M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`} fill="none" stroke="currentColor" strokeOpacity="0.3" />
       <line x1={cx - r - 8} x2={cx + r + 8} y1={cy} y2={cy} stroke="currentColor" strokeOpacity="0.3" />
       {ticks}
-      {label && (
-        <text x={cx} y={cy - r - 10} textAnchor="middle" className="fill-current font-mono text-[11px]" opacity="0.75">
-          0
-        </text>
-      )}
       <g className="needle" style={{ ["--needle-from" as string]: needleFrom, transformOrigin: `${cx}px ${cy}px` } as React.CSSProperties}>
         <line x1={cx} y1={cy} x2={cx} y2={cy - r + 4} stroke="var(--color-navy)" strokeWidth="2" strokeLinecap="round" />
         <circle cx={cx} cy={cy - r + 4} r="2.5" fill="var(--color-navy)" />
       </g>
       <circle cx={cx} cy={cy} r="5" fill="var(--color-porcelain)" stroke="var(--color-navy)" strokeWidth="1.5" />
-    </g>
-  );
-}
-
-function LockMark({ x, y }: { x: number; y: number }) {
-  return (
-    <g className="lock-mark" transform={`translate(${x} ${y})`}>
-      <rect x="0" y="-13" width="88" height="22" rx="2" fill="var(--color-navy)" />
-      <path d="M9 -2 l4 4 l8 -9" fill="none" stroke="var(--color-spine)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="28" y="2.5" className="font-mono text-[10.5px] tracking-[0.08em]" fill="var(--color-porcelain)">
-        IN LINE
-      </text>
     </g>
   );
 }
@@ -225,11 +208,7 @@ export function SpineInstrument({ variant, triggerId, label }: { variant: "full"
           <Vertebra key={i} v={v} cx={COMPACT.cx} />
         ))}
         <line x1="150" x2="150" y1="10" y2="158" stroke="currentColor" strokeOpacity="0.2" />
-        <Dial cx={262} cy={132} r={78} needleFrom={-36} label />
-        <text x="164" y="20" className="fill-current font-mono text-[10px] tracking-[0.08em]" opacity="0.8">
-          FIG. 1 — ALIGNMENT
-        </text>
-        <LockMark x={218} y={158} />
+        <Dial cx={262} cy={132} r={78} needleFrom={-36} />
       </svg>
     );
   }
@@ -250,15 +229,6 @@ export function SpineInstrument({ variant, triggerId, label }: { variant: "full"
         {Array.from({ length: 26 }, (_, i) => (
           <line key={i} x1="28" x2={i % 5 === 0 ? 42 : 35} y1={FULL.top - 20 + i * 20} y2={FULL.top - 20 + i * 20} stroke="currentColor" strokeOpacity={i % 5 === 0 ? 0.6 : 0.3} />
         ))}
-        {[
-          ["C", fullV[3].y],
-          ["T", fullV[9].y],
-          ["L", fullV[14].y],
-        ].map(([t, y]) => (
-          <text key={t as string} x="50" y={(y as number) + 6} className="fill-current font-mono text-[11px]" opacity="0.7">
-            {t}
-          </text>
-        ))}
       </g>
 
       {/* plumb line */}
@@ -266,20 +236,12 @@ export function SpineInstrument({ variant, triggerId, label }: { variant: "full"
       <circle cx={FULL.cx} cy="40" r="3" fill="var(--color-porcelain)" stroke="currentColor" strokeOpacity="0.7" />
       <line className="plumb" x1={FULL.cx} x2={FULL.cx} y1="43" y2="606" stroke="var(--color-blue)" strokeWidth="1" />
       <path className="plumb" d={`M${FULL.cx} 632 l-9 -18 q9 -7 18 0 z`} fill="var(--color-blue)" stroke="var(--color-blue)" />
-      <text x={FULL.cx + 12} y="30" className="fill-current font-mono text-[11px] tracking-[0.08em]" opacity="0.75">
-        PLUMB
-      </text>
 
       {fullV.map((v, i) => (
         <Vertebra key={i} v={v} cx={FULL.cx} />
       ))}
 
-      <Dial cx={350} cy={668} r={62} needleFrom={-38} label />
-      <LockMark x={306} y={684} />
-
-      <text x="28" y={FULL.h - 6} className="fill-current font-mono text-[10.5px] tracking-[0.08em]" opacity="0.75">
-        FIG. 1 — ALIGNMENT · ILLUSTRATION
-      </text>
+      <Dial cx={350} cy={668} r={62} needleFrom={-38} />
     </svg>
   );
 }

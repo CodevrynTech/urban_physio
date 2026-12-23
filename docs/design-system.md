@@ -70,7 +70,7 @@ The **Conditions** page is a set of photo "chapters", one per body area (neck, s
   - A single CSS variable `--p` (0 → 1) drives every transform. GSAP ScrollTrigger scrubs only that variable.
   - It uses transforms only, is reversible, and never pins the page.
   - Desktop: alignment completes after scrolling 55 % of the viewport. Phones: a purpose-built compact version (11 vertebrae beside a large dial) completes after 45 %.
-  - When locked, the vertebrae take the logo's green → teal colours, the plumb line turns green, and an "IN LINE" badge appears.
+  - When locked, the vertebrae take the logo's green → teal colours, the plumb line turns green.
 - With reduced motion or without JS, `--p` stays at 1, so the aligned, locked state is shown.
 - No section fade-ups. Hover states are short colour or 4 px arrow shifts (160–300 ms, `--ease-settle`).
 
